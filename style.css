@@ -1,0 +1,105 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: #070b12; color: #f1f5f9; padding-bottom: calc(88px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+.sticky-top { position: sticky; top: 0; z-index: 90; background: #0d1424; box-shadow: 0 4px 16px rgba(0,0,0,0.65); padding-top: env(safe-area-inset-top); }
+.header { max-width: 480px; margin: 0 auto; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; background: #0d1424; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #e11d48, #fbbf24); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; }
+.brand-title { font-size: 15px; font-weight: 900; color: #fff; }
+.brand-sub { font-size: 10px; font-weight: 700; color: #34d399; display: flex; align-items: center; gap: 4px; }
+.live-dot { width: 6px; height: 6px; background: #34d399; border-radius: 50%; display: inline-block; }
+.play-btn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1002; border: none; font-weight: 900; font-size: 11px; padding: 8px 11px; border-radius: 9px; cursor: pointer; }
+
+.tv-ticker-wrap { background: #111827; border-top: 1px solid #1f2937; border-bottom: 2px solid #fbbf24; display: flex; align-items: center; height: 30px; overflow: hidden; max-width: 480px; margin: 0 auto; }
+.tv-badge { background: #dc2626; color: #fff; font-size: 10px; font-weight: 900; padding: 0 8px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; }
+.tv-marquee { flex: 1; overflow: hidden; height: 100%; display: flex; align-items: center; }
+.tv-track { display: flex; width: max-content; animation: slowTicker 105s linear infinite; font-size: 11px; font-weight: 700; color: #fef08a; }
+.tv-marquee:active .tv-track, .tv-marquee:hover .tv-track { animation-play-state: paused; }
+.tv-group { display: flex; white-space: nowrap; }
+.tv-group span { margin-right: 50px; }
+@keyframes slowTicker { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+
+.toast { position: fixed; top: calc(84px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-20px); width: 92%; max-width: 440px; background: #064e3b; border: 1px solid #10b981; color: #ecfdf5; padding: 11px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 250; opacity: 0; pointer-events: none; transition: 0.25s; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
+.tab-page { display: none; }
+.tab-page.active { display: block; }
+.z-strip { background: #0f1624; border: 1px solid #1e293b; border-radius: 12px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; }
+.lbl-small { font-size: 10px; color: #94a3b8; }
+.val-cash { font-size: 14px; font-weight: 900; color: #00e676; }
+.val-wealth { font-size: 14px; font-weight: 900; color: #fff; }
+
+.sec-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px 0; }
+.sec-title { font-size: 12px; font-weight: 900; color: #e2e8f0; }
+.sec-sub { font-size: 10px; color: #94a3b8; font-weight: 600; }
+
+.movers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.mover-card { background: #0f1624; border: 1px solid #1e293b; border-radius: 12px; padding: 9px; }
+.mover-hdr { font-size: 10px; font-weight: 900; margin-bottom: 4px; }
+.mover-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #182235; font-size: 11px; cursor: pointer; }
+.mover-row:last-child { border-bottom: none; }
+
+.filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+.filter-bar::-webkit-scrollbar { display: none; }
+.f-btn { background: #0f1624; color: #94a3b8; border: 1px solid #1e293b; padding: 6px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.f-btn.active { background: #00e676; color: #041f11; border-color: #00e676; font-weight: 900; }
+
+.p-card { background: #0f1624; border: 1px solid #1e293b; border-radius: 13px; padding: 10px 12px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+.p-info { flex: 1; min-width: 0; }
+.p-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.t-badge { font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 4px; }
+.bjk { background: #27272a; color: #fff; border: 1px solid #52525b; }
+.fb { background: #451a03; color: #fbbf24; border: 1px solid #b45309; }
+.gs { background: #450a0a; color: #fca5a5; border: 1px solid #b91c1c; }
+.pos-badge { font-size: 9px; font-weight: 700; color: #94a3b8; background: #182234; padding: 2px 5px; border-radius: 4px; }
+.goal-tag { font-size: 9px; font-weight: 800; color: #fbbf24; background: rgba(251,191,36,0.12); padding: 2px 5px; border-radius: 4px; }
+.p-name { font-size: 13px; font-weight: 800; color: #fff; margin-top: 4px; }
+.p-sub { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+.p-chart { width: 54px; height: 26px; }
+.p-price-col { text-align: right; min-width: 76px; }
+.p-price { font-size: 14px; font-weight: 900; color: #fff; }
+.p-chg { font-size: 11px; font-weight: 800; margin-top: 2px; }
+.c-up { color: #00e676; }
+.c-down { color: #fb7185; }
+
+.league-banner { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #1e3a8a; border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.sync-btn { background: #1e3a8a; color: #fff; border: 1px solid #3b82f6; padding: 7px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
+.fixture-card { background: #0f1624; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.fix-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.fix-box { background: #080c14; border: 1px solid #182235; border-radius: 10px; padding: 9px; }
+
+.goal-hero { background: linear-gradient(135deg, #422006, #111827); border: 1px solid #f59e0b; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.div-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.div-item { background: #0f1624; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; cursor: pointer; position: relative; }
+.div-won-tag { position: absolute; top: 8px; right: 8px; background: #00e676; color: #032212; font-size: 8px; font-weight: 900; padding: 2px 5px; border-radius: 4px; }
+
+.port-card { background: radial-gradient(circle at top right, #132e29, #0d1422 70%); border: 1px solid #1e293b; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
+.port-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+.p-stat-box { background: #080c14; padding: 8px; border-radius: 9px; }
+.p-stat-lbl { font-size: 9px; color: #94a3b8; }
+.p-stat-val { font-size: 12px; font-weight: 800; color: #fff; margin-top: 2px; }
+.bank-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.btn-deposit { background: #00e676; color: #032212; border: none; padding: 11px; border-radius: 10px; font-weight: 900; font-size: 12px; cursor: pointer; }
+.btn-withdraw { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+.hold-card { background: #0f1624; border: 1px solid #1e293b; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.tx-row { background: #0b101b; border: 1px solid #182235; border-radius: 10px; padding: 8px 11px; margin-bottom: 6px; display: flex; justify-content: space-between; font-size: 11px; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: #0b101b; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 4px calc(10px + env(safe-area-inset-bottom)) 4px; z-index: 100; }
+.nav-btn { background: none; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; position: relative; }
+.nav-btn.active { color: #00e676; }
+.nav-badge { position: absolute; top: -2px; right: 20%; background: #e11d48; color: #fff; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 10px; }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; display: none; align-items: flex-end; }
+.modal-bg.open { display: flex; }
+.modal-box { background: #0f1624; width: 100%; max-width: 480px; margin: 0 auto; border-radius: 22px 22px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)) 16px; border-top: 1px solid #334155; }
+.m-handle { width: 38px; height: 4px; background: #334155; border-radius: 10px; margin: 0 auto 12px auto; }
+.m-chart-wrap { background: #080c14; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; margin: 10px 0; }
+.bank-info-box { background: #080c14; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; margin: 12px 0; display: flex; justify-content: space-between; font-size: 12px; }
+.quick-lots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+.q-btn { background: #182234; color: #cbd5e1; border: 1px solid #293548; border-radius: 8px; padding: 7px 0; font-size: 11px; font-weight: 800; cursor: pointer; }
+.qty-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.step-btn { width: 42px; height: 40px; background: #1e293b; color: #fff; border: none; border-radius: 10px; font-size: 18px; font-weight: 900; cursor: pointer; }
+.qty-inp { flex: 1; height: 40px; background: #080c14; border: 1px solid #334155; border-radius: 10px; color: #fff; text-align: center; font-size: 16px; font-weight: 900; }
+.trade-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.buy-btn { background: #00e676; color: #032212; border: none; padding: 13px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer; }
+.sell-btn { background: #f43f5e; color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: 900; font-size: 13px; cursor: pointer; }
