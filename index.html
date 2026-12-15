@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sahadan Kazanç">
-  <meta name="theme-color" content="#0d1424">
+  <meta name="theme-color" content="#0b1120">
   <link id="app-icon" rel="apple-touch-icon" href="">
   <title>Sahadan Kazanç</title>
   <link rel="stylesheet" href="./style.css">
@@ -17,17 +17,20 @@
 
 <div class="sticky-top">
   <div class="header">
-    <div class="brand">
-      <div class="brand-icon">SK</div>
+    <div class="brand" onclick="openLogoModal()">
+      <div id="header-logo-box" class="brand-logo-wrap"></div>
       <div>
         <div class="brand-title">SAHADAN KAZANÇ</div>
-        <div class="brand-sub"><span class="live-dot"></span> <span id="ui-week-hdr">SÜPER LİG 29. HAFTA</span></div>
+        <div class="brand-sub"><span class="live-dot"></span> <span id="ui-week-hdr">15. HAFTA BİTTİ • 16. HAFTA</span></div>
       </div>
     </div>
-    <button class="play-btn" onclick="simulateWeek()">Haftayı Oynat</button>
+    <div class="hdr-actions">
+      <button class="logo-pick-btn" onclick="openLogoModal()">Logo Seç</button>
+      <button class="play-btn" onclick="simulateWeek()">Simüle Et</button>
+    </div>
   </div>
   <div class="tv-ticker-wrap">
-    <div class="tv-badge">SON DAKİKA</div>
+    <div class="tv-badge">HABER</div>
     <div class="tv-marquee">
       <div id="ui-ticker" class="tv-track"></div>
     </div>
@@ -39,21 +42,21 @@
     <div class="z-strip" onclick="switchTab('portfolio')">
       <div>
         <div class="lbl-small">Kullanılabilir Nakit</div>
-        <div class="val-cash" id="strip-cash">₺20.000,00</div>
+        <div class="val-cash" id="strip-cash">₺18.500,00</div>
       </div>
       <div style="text-align:right;">
-        <div class="lbl-small">Portföyüm ve Para Yatır ➔</div>
+        <div class="lbl-small">Portföyüm ve Para Yatır</div>
         <div class="val-wealth" id="strip-wealth">₺0,00</div>
       </div>
     </div>
 
     <div class="movers-grid">
       <div class="mover-card">
-        <div class="mover-hdr c-up">YÜKSELENLER</div>
+        <div class="mover-hdr c-up">YÜKSELENLER (%)</div>
         <div id="ui-gainers"></div>
       </div>
       <div class="mover-card">
-        <div class="mover-hdr c-down">DÜŞENLER</div>
+        <div class="mover-hdr c-down">DÜŞENLER (%)</div>
         <div id="ui-losers"></div>
       </div>
     </div>
@@ -63,7 +66,7 @@
       <button class="f-btn" onclick="filterTeam('BJK', this)">Beşiktaş</button>
       <button class="f-btn" onclick="filterTeam('FB', this)">Fenerbahçe</button>
       <button class="f-btn" onclick="filterTeam('GS', this)">Galatasaray</button>
-      <button class="f-btn" onclick="filterTeam('TOP_PB', this)">En Yüksek Puan</button>
+      <button class="f-btn" onclick="filterTeam('TOP_FORM', this)">Form Liderleri</button>
     </div>
 
     <div id="ui-market"></div>
@@ -73,8 +76,8 @@
     <div class="league-banner">
       <div>
         <div style="font-size:10px; color:#93c5fd; font-weight:800;">TRENDYOL SÜPER LİG FİKSTÜRÜ</div>
-        <div id="ui-league-week" style="font-size:17px; font-weight:900; color:#fff; margin-top:2px;">29. HAFTA</div>
-        <div id="ui-sync-status" style="font-size:10px; color:#34d399; margin-top:2px;">Canlı veri bağlanıyor...</div>
+        <div id="ui-league-week" style="font-size:15px; font-weight:900; color:#fff; margin-top:2px;">15. Hafta Sonuçları ve 16. Hafta</div>
+        <div id="ui-sync-status" style="font-size:10px; color:#34d399; margin-top:2px;">Canlı veriler alınıyor...</div>
       </div>
       <button class="sync-btn" onclick="syncLiveSuperLig(true)">Yenile</button>
     </div>
@@ -82,16 +85,20 @@
   </div>
 
   <div id="page-dividends" class="tab-page">
+    <div class="sec-head">
+      <div class="sec-title">GOL BAŞINA ÖDÜL SİSTEMİ</div>
+      <div class="sec-sub">Performans Primi</div>
+    </div>
     <div class="goal-hero">
-      <div style="font-size:11px; font-weight:900; color:#fbbf24;">MAÇ İÇİ GOL ÖDÜLÜ</div>
-      <div style="font-size:21px; font-weight:900; color:#fff; margin:4px 0;">Hisse Başı +₺500,00!</div>
-      <div style="font-size:11px; color:#fde68a; line-height:1.4;">
-        Portföyünüzdeki bir futbolcu maçta her gol attığında elinizdeki her 1 Lot hisse için anında 500 TL nakit hesabınıza yatar!
+      <div style="font-size:11px; font-weight:900; color:#fbbf24;">SABİT GOL ÖDÜLÜ</div>
+      <div style="font-size:21px; font-weight:900; color:#fff; margin:4px 0;">Her Gol Başına +₺500,00</div>
+      <div style="font-size:11px; color:#fde68a; line-height:1.45;">
+        Yatırım yaptığınız futbolcu maçta gol attığında, attığı her 1 gol başına sabit 500 TL nakit ödül doğrudan cüzdanınıza yatar. Gol ödülü için ilgili futbolcuda en az 1.000 TL aktif yatırım bulunmalıdır.
       </div>
     </div>
     <div class="sec-head">
-      <div class="sec-title">HAFTANIN POZİSYON ŞAMPİYONLARI</div>
-      <div class="sec-sub">Haftalık Temettü</div>
+      <div class="sec-title">HAFTANIN EN İYİLERİ ÖDÜLÜ</div>
+      <div class="sec-sub">Ekstra Haftalık Prim</div>
     </div>
     <div id="ui-div-winners" class="div-grid"></div>
   </div>
@@ -101,22 +108,22 @@
       <div style="display:flex; justify-content:space-between; align-items:flex-start;">
         <div>
           <div style="font-size:10px; color:#94a3b8; font-weight:800;">TOPLAM VARLIĞIM</div>
-          <div id="ui-wealth" style="font-size:24px; font-weight:900; color:#fff; margin-top:2px;">₺0,00</div>
+          <div id="ui-wealth" style="font-size:23px; font-weight:900; color:#fff; margin-top:2px;">₺0,00</div>
         </div>
-        <div id="ui-pnl" style="font-size:11px; font-weight:800; padding:4px 8px; border-radius:8px;">+₺0,00</div>
+        <div id="ui-pnl" style="font-size:11px; font-weight:800; padding:4px 8px; border-radius:8px;">%0,0</div>
       </div>
 
       <div class="port-stats">
         <div class="p-stat-box">
-          <div class="p-stat-lbl">Hisse Toplamı</div>
+          <div class="p-stat-lbl">Aktif Yatırım</div>
           <div id="ui-stock-val" class="p-stat-val">₺0,00</div>
         </div>
         <div class="p-stat-box">
-          <div class="p-stat-lbl">Çekilebilir Nakit</div>
+          <div class="p-stat-lbl">Nakit Bakiye</div>
           <div id="ui-cash" class="p-stat-val" style="color:#00e676;">₺0,00</div>
         </div>
         <div class="p-stat-box">
-          <div class="p-stat-lbl">Gol ve Temettü</div>
+          <div class="p-stat-lbl">Gol Ödülleri</div>
           <div id="ui-div-total" class="p-stat-val" style="color:#fbbf24;">₺0,00</div>
         </div>
       </div>
@@ -128,12 +135,12 @@
     </div>
 
     <div class="sec-head">
-      <div class="sec-title">ELİMDEKİ HİSSELER</div>
+      <div class="sec-title">OYUNCU YATIRIMLARIM</div>
       <div class="sec-sub" id="ui-hold-count">0 Oyuncu</div>
     </div>
     <div id="ui-holdings"></div>
 
-    <div class="sec-head" style="margin-top:16px;">
+    <div class="sec-head" style="margin-top:14px;">
       <div class="sec-title">HESAP HAREKETLERİ</div>
       <div class="sec-sub">Son İşlemler</div>
     </div>
@@ -143,16 +150,16 @@
 
 <nav class="bottom-nav">
   <button id="nav-market" class="nav-btn active" onclick="switchTab('market')">
-    <span style="font-size:16px;">📊</span><span>Piyasa</span>
+    <span>Oyuncular</span>
   </button>
   <button id="nav-fixtures" class="nav-btn" onclick="switchTab('fixtures')">
-    <span style="font-size:16px;">⚽</span><span>Maç Tablosu</span>
+    <span>Maç Tablosu</span>
   </button>
   <button id="nav-dividends" class="nav-btn" onclick="switchTab('dividends')">
-    <span style="font-size:16px;">🏆</span><span>Temettü</span>
+    <span>Ödül Sistemi</span>
   </button>
   <button id="nav-portfolio" class="nav-btn" onclick="switchTab('portfolio')">
-    <span style="font-size:16px;">💼</span><span>Portföyüm</span>
+    <span>Portföyüm</span>
     <span id="nav-hold-badge" class="nav-badge">3</span>
   </button>
 </nav>
@@ -167,49 +174,48 @@
           <span id="m-pos" class="pos-badge">Forvet</span>
         </div>
         <h3 id="m-name" style="font-size:17px; font-weight:900; color:#fff; margin-top:4px;">Oyuncu</h3>
-        <div id="m-stats" style="font-size:11px; color:#94a3b8; margin-top:2px;"></div>
       </div>
       <div style="text-align:right;">
-        <div style="font-size:10px; color:#94a3b8;">Anlık Fiyat</div>
-        <div id="m-price" style="font-size:18px; font-weight:900; color:#00e676;">₺0,00</div>
-        <div style="font-size:10px; color:#fbbf24; font-weight:800;">Gol Ücreti: +₺500/lot</div>
+        <div style="font-size:10px; color:#94a3b8;">Performans Değişimi</div>
+        <div id="m-perf-pct" style="font-size:18px; font-weight:900;">+%0,0</div>
+        <div style="font-size:10px; color:#fbbf24; font-weight:800;">Gol Başına: +₺500</div>
       </div>
+    </div>
+
+    <div class="season-stats-wrap">
+      <div class="season-hdr">BU SEZONKİ SÜPER LİG VERİLERİ</div>
+      <div id="m-season-grid" class="season-grid"></div>
     </div>
 
     <div class="m-chart-wrap">
       <div style="display:flex; justify-content:space-between; font-size:10px; color:#94a3b8; margin-bottom:4px;">
-        <span>Fiyat Grafiği</span>
+        <span>Performans Grafiği</span>
         <span id="m-scores" style="color:#38bdf8; font-weight:800;"></span>
       </div>
-      <div id="m-chart" style="width:100%; height:50px;"></div>
+      <div id="m-chart" style="width:100%; height:42px;"></div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; font-size:11px; color:#cbd5e1;">
-      <span id="m-owned">Elimdeki: 0 Lot</span>
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:#cbd5e1; margin-bottom:6px;">
+      <span id="m-owned">Yatırımım: ₺0,00</span>
       <span id="m-cash-avail" style="color:#00e676; font-weight:700;">Nakit: ₺0</span>
     </div>
 
     <div class="quick-lots">
-      <button class="q-btn" onclick="setLot(1)">1 Lot</button>
-      <button class="q-btn" onclick="setLot(5)">5 Lot</button>
-      <button class="q-btn" onclick="setLot(10)">10 Lot</button>
-      <button class="q-btn" onclick="setMaxLot()">MAKS AL</button>
+      <button class="q-btn" onclick="setInvAmt(500)">₺500</button>
+      <button class="q-btn" onclick="setInvAmt(1000)">₺1.000</button>
+      <button class="q-btn" onclick="setInvAmt(2500)">₺2.500</button>
+      <button class="q-btn" onclick="setMaxInv()">TÜMÜ</button>
     </div>
 
     <div class="qty-row">
-      <button class="step-btn" onclick="stepLot(-1)">-</button>
-      <input id="m-qty" type="number" class="qty-inp" value="1" min="1" oninput="updateModalTotal()">
-      <button class="step-btn" onclick="stepLot(1)">+</button>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; font-size:12px; padding:4px 2px;">
-      <span style="color:#94a3b8;">Toplam Tutar:</span>
-      <strong id="m-total" style="font-size:15px; color:#fff;">₺0,00</strong>
+      <button class="step-btn" onclick="stepInv(-250)">-</button>
+      <input id="m-amount" type="number" class="qty-inp" value="1000" min="100" step="100">
+      <button class="step-btn" onclick="stepInv(250)">+</button>
     </div>
 
     <div class="trade-btns">
-      <button class="buy-btn" onclick="execTrade('BUY')">HİSSE AL</button>
-      <button class="sell-btn" onclick="execTrade('SELL')">HİSSE SAT</button>
+      <button class="buy-btn" onclick="execInvest('INVEST')">YATIRIM YAP</button>
+      <button class="sell-btn" onclick="execInvest('WITHDRAW')">YATIRIMI ÇEK</button>
     </div>
   </div>
 </div>
@@ -232,11 +238,17 @@
       <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">Tutar (TL):</div>
       <input id="b-amount" type="number" class="qty-inp" style="width:100%;" value="5000" min="100">
     </div>
-    <div style="margin-bottom:12px;">
-      <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">IBAN:</div>
-      <input type="text" class="qty-inp" style="width:100%; font-size:12px; color:#94a3b8;" value="TR48 0001 0024 5896 3214 7850 01" readonly>
-    </div>
     <button id="b-submit-btn" class="buy-btn" style="width:100%;" onclick="execBankTransfer()">ONAYLA</button>
+  </div>
+</div>
+
+<div id="modal-logo" class="modal-bg" onclick="closeLogoModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <h3 style="font-size:16px; font-weight:900; color:#fff;">Logo Tasarımını Seçin</h3>
+    <p style="font-size:11px; color:#94a3b8; margin:3px 0 10px 0;">Beğendiğiniz logoya dokunun, anında uygulanır.</p>
+    <div id="logo-options-grid" class="logo-grid"></div>
+    <button class="buy-btn" style="width:100%; margin-top:10px;" onclick="closeLogoModal()">TAMAM</button>
   </div>
 </div>
 
