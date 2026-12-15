@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahadan Kazanç">
+<meta name="theme-color" content="#0b1120">
+<link id="app-icon" rel="apple-touch-icon" href="">
+<title>Sahadan Kazanç</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#070b12;color:#f1f5f9;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden}
+.sticky-top{position:sticky;top:0;z-index:90;background:#0b1120;box-shadow:0 4px 16px rgba(0,0,0,.65);padding-top:env(safe-area-inset-top)}
+.header{max-width:480px;margin:0 auto;padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-logo-wrap{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
+.brand-title{font-size:14px;font-weight:900;color:#fff}
+.brand-sub{font-size:10px;font-weight:700;color:#34d399;display:flex;align-items:center;gap:4px;margin-top:1px}
+.live-dot{width:6px;height:6px;background:#34d399;border-radius:50%;display:inline-block}
+.hdr-actions{display:flex;gap:6px}
+.logo-pick-btn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;font-weight:800;font-size:10px;padding:7px 9px;border-radius:8px;cursor:pointer}
+.play-btn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1002;border:none;font-weight:900;font-size:10px;padding:7px 9px;border-radius:8px;cursor:pointer}
+.tv-ticker-wrap{background:#0f172a;border-top:1px solid #1e293b;border-bottom:2px solid #38bdf8;display:flex;align-items:center;height:30px;overflow:hidden;max-width:480px;margin:0 auto}
+.tv-badge{background:#0284c7;color:#fff;font-size:10px;font-weight:900;padding:0 10px;height:100%;display:flex;align-items:center;white-space:nowrap;z-index:2}
+.tv-marquee{flex:1;overflow:hidden;height:100%;display:flex;align-items:center}
+.tv-track{display:flex;width:max-content;animation:tickerMove 45s linear infinite;font-size:11px;font-weight:700;color:#e0f2fe}
+.tv-marquee:active .tv-track{animation-play-state:paused}
+.tv-group{display:flex;white-space:nowrap}
+.tv-group span{margin-right:38px}
+@keyframes tickerMove{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+.toast{position:fixed;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-20px);width:92%;max-width:440px;background:#064e3b;border:1px solid #10b981;color:#ecfdf5;padding:11px 14px;border-radius:12px;font-size:12px;font-weight:700;z-index:250;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.container{max-width:480px;margin:0 auto;padding:10px 12px}
+.tab-page{display:none}.tab-page.active{display:block}
+.z-strip{background:#0f1624;border:1px solid #1e293b;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer}
+.lbl-small{font-size:10px;color:#94a3b8}
+.val-cash{font-size:14px;font-weight:900;color:#00e676}
+.val-wealth{font-size:14px;font-weight:900;color:#fff}
+.bist-bar{background:#0b1322;border:1px solid #1e3a8a;border-radius:9px;padding:6px 10px;margin-bottom:10px;display:flex;justify-content:space-between;font-size:10px;color:#93c5fd;font-weight:700}
+.bist-bar b{color:#fbbf24}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.sec-title{font-size:12px;font-weight:900;color:#e2e8f0}
+.sec-sub{font-size:10px;color:#94a3b8;font-weight:600}
+.movers-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mover-card{background:#0f1624;border:1px solid #1e293b;border-radius:12px;padding:9px}
+.mover-hdr{font-size:9px;font-weight:900;margin-bottom:4px}
+.mover-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #182235;font-size:11px;cursor:pointer}
+.mover-row:last-child{border-bottom:none}
+.filter-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.filter-bar::-webkit-scrollbar{display:none}
+.f-btn{background:#0f1624;color:#94a3b8;border:1px solid #1e293b;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.f-btn.active{background:#00e676;color:#041f11;border-color:#00e676;font-weight:900}
+.p-card{background:#0f1624;border:1px solid #1e293b;border-radius:13px;padding:10px 12px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.p-info{flex:1;min-width:0}
+.p-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.t-badge{font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px}
+.bjk{background:#27272a;color:#fff;border:1px solid #52525b}
+.fb{background:#451a03;color:#fbbf24;border:1px solid #b45309}
+.gs{background:#450a0a;color:#fca5a5;border:1px solid #b91c1c}
+.pos-badge{font-size:9px;font-weight:700;color:#94a3b8;background:#182234;padding:2px 5px;border-radius:4px}
+.tier-badge{font-size:9px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.13);padding:2px 5px;border-radius:4px}
+.inv-badge{font-size:9px;font-weight:800;color:#00e676;background:rgba(0,230,118,.12);padding:2px 5px;border-radius:4px}
+.p-name{font-size:13px;font-weight:800;color:#fff;margin-top:4px}
+.p-sub{font-size:10px;color:#94a3b8;margin-top:2px}
+.p-chart{width:54px;height:26px}
+.p-price-col{text-align:right;min-width:72px}
+.p-price{font-size:14px;font-weight:900}
+.p-chg{font-size:10px;font-weight:700;color:#94a3b8;margin-top:2px}
+.c-up{color:#00e676}.c-down{color:#fb7185}
+.league-banner{background:linear-gradient(135deg,#172554,#0f172a);border:1px solid #1e3a8a;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.sync-btn{background:#1e3a8a;color:#fff;border:1px solid #3b82f6;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer}
+.match-list-card{background:#0f1624;border:1px solid #1e293b;border-radius:14px;overflow:hidden}
+.m-item{padding:10px 12px;border-bottom:1px solid #182235;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-item:last-child{border-bottom:none}
+.m-item.big-club{background:rgba(56,189,248,.06)}
+.m-teams{font-size:12px;font-weight:800;color:#f8fafc;flex:1}
+.m-date{font-size:10px;color:#94a3b8;margin-top:2px}
+.m-score-pill{background:#080c14;border:1px solid #334155;color:#00e676;font-size:12px;font-weight:900;padding:5px 10px;border-radius:8px;min-width:58px;text-align:center}
+.m-time-pill{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#38bdf8;font-size:10px;font-weight:800;padding:5px 8px;border-radius:8px;white-space:nowrap}
+.goal-hero{background:linear-gradient(135deg,#422006,#111827);border:1px solid #f59e0b;border-radius:16px;padding:14px;margin-bottom:10px}
+.rule-card{background:#0f1624;border:1px solid #1e3a8a;border-radius:14px;padding:12px;margin-bottom:12px}
+.div-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.div-item{background:#0f1624;border:1px solid #1e293b;border-radius:12px;padding:10px;cursor:pointer;position:relative}
+.div-won-tag{position:absolute;top:8px;right:8px;background:#00e676;color:#032212;font-size:8px;font-weight:900;padding:2px 5px;border-radius:4px}
+.port-card{background:radial-gradient(circle at top right,#132e29,#0d1422 70%);border:1px solid #1e293b;border-radius:16px;padding:15px;margin-bottom:12px}
+.port-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.p-stat-box{background:#080c14;padding:8px;border-radius:9px}
+.p-stat-lbl{font-size:9px;color:#94a3b8}
+.p-stat-val{font-size:12px;font-weight:800;color:#fff;margin-top:2px}
+.bank-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn-deposit{background:#00e676;color:#032212;border:none;padding:11px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer}
+.btn-withdraw{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:11px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
+.hold-card{background:#0f1624;border:1px solid #1e293b;border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.tx-row{background:#0b101b;border:1px solid #182235;border-radius:10px;padding:8px 11px;margin-bottom:6px;display:flex;justify-content:space-between;font-size:11px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#0b101b;border-top:1px solid #1e293b;display:grid;grid-template-columns:repeat(4,1fr);padding:11px 4px calc(12px + env(safe-area-inset-bottom)) 4px;z-index:100}
+.nav-btn{background:none;border:none;color:#64748b;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;cursor:pointer;position:relative}
+.nav-btn.active{color:#00e676}
+.nav-badge{position:absolute;top:-6px;right:12%;background:#e11d48;color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:200;display:none;align-items:flex-end}
+.modal-bg.open{display:flex}
+.modal-box{background:#0f1624;width:100%;max-width:480px;margin:0 auto;border-radius:22px 22px 0 0;padding:15px 16px calc(20px + env(safe-area-inset-bottom)) 16px;border-top:1px solid #334155;max-height:90vh;overflow-y:auto}
+.m-handle{width:38px;height:4px;background:#334155;border-radius:10px;margin:0 auto 10px}
+.season-stats-wrap{background:#080c14;border:1px solid #1e293b;border-radius:12px;padding:9px;margin-top:10px}
+.season-hdr{font-size:9px;font-weight:900;color:#38bdf8;margin-bottom:7px}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.s-box{background:#0f1624;border:1px solid #1e293b;border-radius:8px;padding:6px 4px}
+.s-val{font-size:15px;font-weight:900;color:#fff}
+.s-lbl{font-size:9px;color:#94a3b8;font-weight:700;margin-top:2px}
+.m-chart-wrap{background:#080c14;border:1px solid #1e293b;border-radius:12px;padding:9px;margin:8px 0}
+.bank-info-box{background:#080c14;border:1px solid #1e293b;border-radius:10px;padding:10px;margin:12px 0;display:flex;justify-content:space-between;font-size:12px}
+.quick-lots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.q-btn{background:#182234;color:#cbd5e1;border:1px solid #293548;border-radius:8px;padding:7px 0;font-size:11px;font-weight:800;cursor:pointer}
+.qty-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.step-btn{width:42px;height:40px;background:#1e293b;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer}
+.qty-inp{flex:1;height:40px;background:#080c14;border:1px solid #334155;border-radius:10px;color:#fff;text-align:center;font-size:16px;font-weight:900}
+.trade-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.buy-btn{background:#00e676;color:#032212;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
+.sell-btn{background:#f43f5e;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
+.logo-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.logo-card{background:#080c14;border:2px solid #1e293b;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-card.selected{border-color:#00e676;background:rgba(0,230,118,.08)}
+.logo-preview{width:56px;height:56px;border-radius:14px;overflow:hidden;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="sticky-top">
+  <div class="header">
+    <div class="brand" onclick="openLogoModal()">
+      <div id="header-logo-box" class="brand-logo-wrap"></div>
+      <div>
+        <div class="brand-title">SAHADAN KAZANÇ</div>
+        <div class="brand-sub"><span class="live-dot"></span> <span id="ui-week-hdr">15. HAFTA BİTTİ • 16. HAFTA</span></div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="logo-pick-btn" onclick="openLogoModal()">Logo Seç</button>
+      <button class="play-btn" onclick="simulateWeek()">Simüle Et</button>
+    </div>
+  </div>
+  <div class="tv-ticker-wrap">
+    <div class="tv-badge">HABER</div>
+    <div class="tv-marquee"><div id="ui-ticker" class="tv-track"></div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="page-market" class="tab-page active">
+    <div class="z-strip" onclick="switchTab('portfolio')">
+      <div><div class="lbl-small">Kullanılabilir Nakit</div><div class="val-cash" id="strip-cash">₺25.000,00</div></div>
+      <div style="text-align:right"><div class="lbl-small">Portföyüm ve Para Yatır</div><div class="val-wealth" id="strip-wealth">₺0,00</div></div>
+    </div>
+    <div class="bist-bar"><span>Günlük Limit: Taban <b>-%10</b> / Tavan <b>+%10</b></span><span>Katsayı Dengeli</span></div>
+    <div class="movers-grid">
+      <div class="mover-card"><div class="mover-hdr c-up">YÜKSELENLER (%)</div><div id="ui-gainers"></div></div>
+      <div class="mover-card"><div class="mover-hdr c-down">DÜŞENLER (%)</div><div id="ui-losers"></div></div>
+    </div>
+    <div class="filter-bar">
+      <button class="f-btn active" onclick="filterTeam('ALL',this)">Tümü (15)</button>
+      <button class="f-btn" onclick="filterTeam('BJK',this)">Beşiktaş</button>
+      <button class="f-btn" onclick="filterTeam('FB',this)">Fenerbahçe</button>
+      <button class="f-btn" onclick="filterTeam('GS',this)">Galatasaray</button>
+      <button class="f-btn" onclick="filterTeam('HIGH_MULT',this)">Fırsat Oyuncuları</button>
+    </div>
+    <div id="ui-market"></div>
+  </div>
+
+  <div id="page-fixtures" class="tab-page">
+    <div class="league-banner">
+      <div>
+        <div style="font-size:10px;color:#93c5fd;font-weight:800">TRENDYOL SÜPER LİG MAÇ TABLOSU</div>
+        <div id="ui-league-week" style="font-size:15px;font-weight:900;color:#fff;margin-top:2px">15. Hafta Sonuçları ve 16. Hafta</div>
+        <div id="ui-sync-status" style="font-size:10px;color:#34d399;margin-top:2px">Maç verileri güncel</div>
+      </div>
+      <button class="sync-btn" onclick="syncLiveSuperLig(true)">Yenile</button>
+    </div>
+    <div class="sec-head"><div class="sec-title" id="ui-w15-title">15. HAFTA OYNANAN MAÇLAR</div><div class="sec-sub">Sonuçlar</div></div>
+    <div id="ui-week15-list" class="match-list-card"></div>
+    <div class="sec-head" style="margin-top:16px"><div class="sec-title" id="ui-w16-title">16. HAFTA GELECEK MAÇLAR</div><div class="sec-sub">Fikstür</div></div>
+    <div id="ui-week16-list" class="match-list-card"></div>
+  </div>
+
+  <div id="page-dividends" class="tab-page">
+    <div class="sec-head"><div class="sec-title">GOL BAŞINA ÖDÜL SİSTEMİ</div><div class="sec-sub">Performans Primi</div></div>
+    <div class="goal-hero">
+      <div style="font-size:11px;font-weight:900;color:#fbbf24">SABİT GOL ÖDÜLÜ KURALI</div>
+      <div style="font-size:21px;font-weight:900;color:#fff;margin:4px 0">Her Gol Başına +₺500,00</div>
+      <div style="font-size:11px;color:#fde68a;line-height:1.45">Oyunculara 100 TL veya 1.000 TL gibi istediğiniz tutarda yüzdelik yatırım yapabilirsiniz. Ancak oyuncunun attığı her gol başına ekstra <b>+500 TL nakit ödül</b> kazanabilmek için o futbolcuda en az <b>₺10.000 aktif yatırımınız</b> bulunmalıdır.</div>
+    </div>
+    <div class="rule-card">
+      <div style="font-size:11px;font-weight:900;color:#38bdf8;margin-bottom:4px">YÜKSELİŞ KATSAYISI VE ±%10 SINIRI</div>
+      <div style="font-size:11px;color:#cbd5e1;line-height:1.45">• <b>Yıldızlar (Osimhen vb.):</b> Gol ve galibiyette ortalama <b>+%3</b> yükselir.<br>• <b>Fırsat Oyuncuları (İlhan Fakılı vb.):</b> Gol ve galibiyette <b>+%5 ve üzeri</b> yükselir.<br>• <b>BIST Kuralı:</b> Günlük en fazla <b>+%10</b> yükseliş ve en fazla <b>-%10</b> düşüş olur.</div>
+    </div>
+    <div class="sec-head"><div class="sec-title">HAFTANIN EN İYİLERİ ÖDÜLÜ</div><div class="sec-sub">₺10.000+ Yatırıma</div></div>
+    <div id="ui-div-winners" class="div-grid"></div>
+  </div>
+
+  <div id="page-portfolio" class="tab-page">
+    <div class="port-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font-size:10px;color:#94a3b8;font-weight:800">TOPLAM VARLIĞIM</div><div id="ui-wealth" style="font-size:23px;font-weight:900;color:#fff;margin-top:2px">₺0,00</div></div>
+        <div id="ui-pnl" style="font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px">%0,0</div>
+      </div>
+      <div class="port-stats">
+        <div class="p-stat-box"><div class="p-stat-lbl">Aktif Yatırım</div><div id="ui-stock-val" class="p-stat-val">₺0,00</div></div>
+        <div class="p-stat-box"><div class="p-stat-lbl">Nakit Bakiye</div><div id="ui-cash" class="p-stat-val" style="color:#00e676">₺0,00</div></div>
+        <div class="p-stat-box"><div class="p-stat-lbl">Gol Ödülleri</div><div id="ui-div-total" class="p-stat-val" style="color:#fbbf24">₺0,00</div></div>
+      </div>
+      <div class="bank-btns">
+        <button class="btn-deposit" onclick="openBankModal('DEPOSIT')">+ PARA YATIR</button>
+        <button class="btn-withdraw" onclick="openBankModal('WITHDRAW')">- PARA ÇEK</button>
+      </div>
+    </div>
+    <div class="sec-head"><div class="sec-title">OYUNCU YATIRIMLARIM</div><div class="sec-sub" id="ui-hold-count">0 Oyuncu</div></div>
+    <div id="ui-holdings"></div>
+    <div class="sec-head" style="margin-top:14px"><div class="sec-title">HESAP HAREKETLERİ</div><div class="sec-sub">Son İşlemler</div></div>
+    <div id="ui-ledger"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button id="nav-market" class="nav-btn active" onclick="switchTab('market')"><span>Oyuncular</span></button>
+  <button id="nav-fixtures" class="nav-btn" onclick="switchTab('fixtures')"><span>Maç Tablosu</span></button>
+  <button id="nav-dividends" class="nav-btn" onclick="switchTab('dividends')"><span>Ödül Sistemi</span></button>
+  <button id="nav-portfolio" class="nav-btn" onclick="switchTab('portfolio')"><span>Portföyüm</span><span id="nav-hold-badge" class="nav-badge">3</span></button>
+</nav>
+
+<div id="modal-trade" class="modal-bg" onclick="closeTradeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><span id="m-team" class="t-badge gs">GS</span><span id="m-pos" class="pos-badge">Forvet</span><span id="m-tier-badge" class="tier-badge">Katsayı</span></div>
+        <h3 id="m-name" style="font-size:17px;font-weight:900;color:#fff;margin-top:5px">Oyuncu</h3>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10px;color:#94a3b8">Günlük Değişim (±%10)</div>
+        <div id="m-perf-pct" style="font-size:18px;font-weight:900">+%0,0</div>
+        <div style="font-size:10px;color:#fbbf24;font-weight:800">₺10.000+ Yatırıma Gol: +₺500</div>
+      </div>
+    </div>
+    <div class="season-stats-wrap"><div class="season-hdr">BU SEZONKİ SÜPER LİG VERİLERİ</div><div id="m-season-grid" class="season-grid"></div></div>
+    <div class="m-chart-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-bottom:4px"><span>Performans Grafiği</span><span id="m-scores" style="color:#38bdf8;font-weight:800"></span></div>
+      <div id="m-chart" style="width:100%;height:42px"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:6px"><span id="m-owned">Yatırımım: ₺0,00</span><span id="m-cash-avail" style="color:#00e676;font-weight:700">Nakit: ₺0</span></div>
+    <div class="quick-lots">
+      <button class="q-btn" onclick="setInvAmt(100)">₺100</button>
+      <button class="q-btn" onclick="setInvAmt(1000)">₺1.000</button>
+      <button class="q-btn" onclick="setInvAmt(5000)">₺5.000</button>
+      <button class="q-btn" onclick="setInvAmt(10000)">₺10.000</button>
+    </div>
+    <div class="qty-row">
+      <button class="step-btn" onclick="stepInv(-500)">-</button>
+      <input id="m-amount" type="number" class="qty-inp" value="1000" min="100" step="100">
+      <button class="step-btn" onclick="stepInv(500)">+</button>
+    </div>
+    <div class="trade-btns">
+      <button class="buy-btn" onclick="execInvest('INVEST')">YATIRIM YAP</button>
+      <button class="sell-btn" onclick="execInvest('WITHDRAW')">YATIRIMI ÇEK</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bank" class="modal-bg" onclick="closeBankModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <h3 id="b-title" style="font-size:16px;font-weight:900;color:#fff">Para Yatır</h3>
+    <div class="bank-info-box"><span style="color:#94a3b8">Çekilebilir Nakit:</span><strong id="b-avail" style="color:#00e676">₺0,00</strong></div>
+    <div class="quick-lots">
+      <button class="q-btn" onclick="setBankAmt(2500)">₺2.500</button>
+      <button class="q-btn" onclick="setBankAmt(5000)">₺5.000</button>
+      <button class="q-btn" onclick="setBankAmt(10000)">₺10.000</button>
+      <button class="q-btn" onclick="setBankAmt(25000)">₺25.000</button>
+    </div>
+    <div style="margin:10px 0"><div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Tutar (TL):</div><input id="b-amount" type="number" class="qty-inp" style="width:100%" value="10000" min="100"></div>
+    <button id="b-submit-btn" class="buy-btn" style="width:100%" onclick="execBankTransfer()">ONAYLA</button>
+  </div>
+</div>
+
+<div id="modal-logo" class="modal-bg" onclick="closeLogoModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="m-handle"></div>
+    <h3 style="font-size:16px;font-weight:900;color:#fff">Yeni Premium Logo Seçin</h3>
+    <p style="font-size:11px;color:#94a3b8;margin:3px 0 10px">Beğendiğiniz armaya dokunun, anında uygulanır.</p>
+    <div id="logo-options-grid" class="logo-grid"></div>
+    <button class="buy-btn" style="width:100%;margin-top:10px" onclick="closeLogoModal()">SEÇİMİ KAYDET</button>
+  </div>
+</div>
+
+<script>
+var GOAL_FLAT_BONUS = 500, MIN_INV_BONUS = 10000, DAILY_CAP = 10;
+var completedWeek = 15, upcomingWeek = 16, cash = 25000, realizedPnl = 0, totalGoalBonuses = 500;
+var currentFilter = "ALL", activeId = null, bankMode = "DEPOSIT", toastTimer = null, selectedLogoId = 1;
+try { selectedLogoId = Number(localStorage.getItem("sk_logo_v5") || 1); } catch(e){}
+
+function byId(id){ return document.getElementById(id); }
+function setTxt(id,v){ var e=byId(id); if(e) e.innerText=v; }
+function setHtm(id,v){ var e=byId(id); if(e) e.innerHTML=v; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function fmt(n){ return "₺"+Number(n).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function getLogoSvg(id){
+  if(id===1) return '<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#021713"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#a1)"/><path d="M60 9 L102 25 V58 C102 85 83 102 60 112 C37 102 18 85 18 58 V25 Z" fill="#03261f" stroke="url(#a2)" stroke-width="5"/><path d="M60 17 L94 30 V57 C94 79 78 93 60 102 C42 93 26 79 26 57 V30 Z" fill="none" stroke="#34d399" stroke-width="1.5" opacity=".45"/><polygon points="60,20 63,28 72,28 65,33 68,41 60,36 52,41 55,33 48,28 57,28" fill="url(#a2)"/><polyline points="31,76 49,57 60,65 85,36" fill="none" stroke="#00e676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="89,31 92,49 75,37" fill="url(#a2)"/></svg>';
+  if(id===2) return '<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop 
